@@ -19,10 +19,14 @@
     function isAllowed(url) {
         try {
             const hostname = new URL(url, window.location.href).hostname;
-            const isLabelPage = window.location.pathname.startsWith('/search/label/');
+            const isLabelPage1 = window.location.pathname.startsWith('/search/label/');
+            const isLabelPage2 = window.location.pathname.startsWith('/search?q=');
 
             return allowedHosts.some(function (host) {
-                if (host === 'blogspot.com' && isLabelPage) {
+                if (host === 'blogspot.com' && isLabelPage1) {
+                    return false;
+                }
+                if (host === 'blogspot.com' && isLabelPage2) {
                     return false;
                 }
 

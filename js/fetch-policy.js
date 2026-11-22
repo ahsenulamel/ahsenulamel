@@ -22,7 +22,8 @@ function isAllowed(url) {
     const hostname = parsedUrl.hostname;
 
     const isLabelPage = window.location.pathname.startsWith('/search/label/');
-    const isQuerySearch = url.indexOf('/search?q=') !== -1;
+    const isQuerySearch = parsedUrl.pathname === '/search' &&
+                          parsedUrl.searchParams.has('q');
 
     return allowedHosts.some(function (host) {
       if (host === 'blogspot.com') {

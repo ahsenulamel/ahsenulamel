@@ -16,26 +16,27 @@
     ];
 
     // URL'nin izin verilen kaynaklardan olup olmadığını kontrol et
-    function isAllowed(url) {
-        try {
-            const hostname = new URL(url, window.location.href).hostname;
-            const isLabelPage1 = window.location.pathname.startsWith('/search/label/');
-            const isLabelPage2 = window.location.pathname.startsWith('/search?q=');
+function isAllowed(url) {
+  try {
+    const parsedUrl = new URL(url, window.location.href);
+    const hostname = parsedUrl.hostname;
 
-            return allowedHosts.some(function (host) {
-                if (host === 'blogspot.com' && isLabelPage1) {
-                    return false;
-                }
-                if (host === 'blogspot.com' && isLabelPage2) {
-                    return false;
-                }
+    const isLabelPage = window.location.pathname.startsWith('/search/label/');
+    const isQuerySearch = url.indexOf('/search?q=') !== -1;
 
-                return hostname === host || hostname.endsWith('.' + host);
-            });
-        } catch (e) {
-            return false;
+    return allowedHosts.some(function (host) {
+      if (host === 'blogspot.com') {
+        if (isLabelPage || isQuerySearch) {
+          return false;
         }
-    }
+      }
+
+      return hostname === host || hostname.endsWith('.' + host);
+    });
+  } catch (e) {
+    return false;
+  }
+}
 
     console.info("İzin verilen kaynaklar dışındaki fetch ve XHR istekleri engelleniyor.");
 

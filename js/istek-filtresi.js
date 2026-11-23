@@ -12,7 +12,8 @@
         'unpkg.com',
         'raw.githubusercontent.com',
         'tile.openstreetmap.org',
-        'blogspot.com'
+        'blogspot.com',
+        'ahsenulamel.com'
     ];
 
     // URL'nin izin verilen kaynaklardan olup olmadığını kontrol et

@@ -10,7 +10,7 @@
         'google-analytics.com',
         'googletagmanager.com',
         'unpkg.com',
-        'raw.githubusercontent.com',
+        'https://cdn.jsdelivr.net/gh/ahsenulamel',
         'tile.openstreetmap.org',
         'blogspot.com',
         'ahsenulamel.com'

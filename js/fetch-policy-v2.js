@@ -20,21 +20,13 @@
       const hostname = parsedUrl.hostname.toLowerCase();
       const pathname = parsedUrl.pathname;
 
-      // Mevcut sayfa bir etiket sayfası mı?
-      const isLabelPage =
-        window.location.pathname.startsWith('/search/label/');
-
-      // İstek bir arama sorgusu mu?
-      const isQuerySearch =
-        pathname === '/search' && parsedUrl.searchParams.has('q');
-
-      // Arama/etiket sayfalarında blogspot.com'a izin verme
-      const isRestrictedSearchPage = isLabelPage || isQuerySearch;
-      const isBlogspotHost =
+      // ahsenulamel.com üzerinde yolunda "/search" geçen URL'leri engelle
+      const isAhsenulamelHost =
         hostname === 'ahsenulamel.com' ||
         hostname.endsWith('.ahsenulamel.com');
+      const hasSearchInPath = pathname.includes('/search');
 
-      if (isRestrictedSearchPage && isBlogspotHost) {
+      if (isAhsenulamelHost && hasSearchInPath) {
         return false;
       }
 

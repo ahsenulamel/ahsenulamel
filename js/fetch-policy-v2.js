@@ -31,8 +31,8 @@
       // Arama/etiket sayfalarında blogspot.com'a izin verme
       const isRestrictedSearchPage = isLabelPage || isQuerySearch;
       const isBlogspotHost =
-        hostname === 'blogspot.com' ||
-        hostname.endsWith('.blogspot.com');
+        hostname === 'ahsenulamel.com' ||
+        hostname.endsWith('.ahsenulamel.com');
 
       if (isRestrictedSearchPage && isBlogspotHost) {
         return false;
